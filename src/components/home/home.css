@@ -1,0 +1,90 @@
+/* الحاوية الرئيسية تبقى كما هي بدون flex column إذا كنت لا تريدها */
+.home-contianer {
+    padding-top: 2.7rem;
+    height: max-content;
+    position: relative; /* ضروري لضبط مكان الأيقونات */
+    text-align: center;
+}
+
+.btns {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 1.2rem;
+
+    margin-top: 2.5rem;
+}
+
+.text-light {
+    font-size: 1.5rem;
+}
+
+/* تنسيق الأيقونات لتظهر في الجانب أو تحت الصورة */
+.home-socials {
+    display: flex;
+    flex-direction: column; /* جعل الأيقونات تحت بعضها */
+    align-items: center;
+    gap: 0.8rem;
+    position: absolute;
+    left: 0;
+    bottom: 3rem; /* لرفعها قليلاً عن الأسفل */
+}
+
+/* إضافة خط صغير تحت الأيقونات (ستايل مشهور في Portfolio) */
+.home-socials::after {
+    content: "";
+    width: 1px;
+    height: 2rem;
+    background: var(--color-primary);
+}
+
+/* تنسيق الصورة لضمان عدم تداخلها */
+.home-contianer .me {
+    width: 22rem;
+    height: 30rem;
+    background: linear-gradient(var(--color-primary), transparent);
+    border-radius: 12rem 12rem 0 0;
+    margin: 4rem auto 0 auto;
+    overflow: hidden;
+    padding: 0;
+}
+
+.scroll_down {
+    position: absolute;
+    right: -2.3rem;
+    bottom: 13rem;
+    transform: rotate(90deg);
+    font-weight: 300;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 1024px) {
+    .home {
+        height: 68vh;
+    }
+}
+
+@media (max-width: 650px) {
+    .home {
+        height: auto;
+        padding-top: 5rem;
+    }
+
+    .home-socials,
+    .scroll_down {
+        display: none;
+    }
+
+    .home h1 {
+        font-size: 2rem;
+    }
+    .home-contianer .me {
+        max-width: 100%;
+        width: 300px;
+        height: 380px;
+    }
+    .home-contianer {
+        /* padding-top: 10px; */
+    }
+}
